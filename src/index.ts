@@ -253,7 +253,7 @@ export default class Solflare extends EventEmitter {
   }
 
   private _handleMessage = (event: MessageEvent) => {
-    if (event.data?.channel !== 'solflareIframeToWalletAdapter') {
+    if (event.data?.channel !== 'solflareIframeToWalletAdapter' || event.source !== this._iframe?.contentWindow) {
       return;
     }
 
