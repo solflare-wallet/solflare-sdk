@@ -322,10 +322,12 @@ export default class Solflare extends EventEmitter {
     this._element = document.createElement('div');
     this._element.className = 'solflare-wallet-adapter-iframe';
     this._element.innerHTML = `
-      <iframe src='${iframeUrl}' referrerPolicy='strict-origin-when-cross-origin' style='position: fixed; top: 0; bottom: 0; left: 0; right: 0; width: 100%; height: 100%; border: none; border-radius: 0; z-index: 99999; color-scheme: auto;' allowtransparency='true'></iframe>
+      <iframe referrerPolicy='strict-origin-when-cross-origin' style='position: fixed; top: 0; bottom: 0; left: 0; right: 0; width: 100%; height: 100%; border: none; border-radius: 0; z-index: 99999; color-scheme: auto;' allowtransparency='true'></iframe>
     `;
+    this._iframe = this._element.querySelector('iframe')!;
+    // Not in the markup above: encodeURIComponent keeps ', which would end the attribute
+    this._iframe.src = iframeUrl;
     document.body.appendChild(this._element);
-    this._iframe = this._element.querySelector('iframe');
 
     // @ts-ignore
     window.fromFlutter = this._handleMobileMessage;
